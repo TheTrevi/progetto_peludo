@@ -23,7 +23,7 @@ struct Event {
 
     union {
         struct { unsigned int width, height; }  resize;
-        struct { float x, y; }                  vec2;
+        struct { double x, y; }                  vec2;
         struct { int key; }                     key;
         struct { unsigned int codepoint; }      charInput;
         struct { int button; }                  mouseButton;
@@ -50,13 +50,21 @@ class EventManager {
             glfwSetScrollCallback(window, cursorScrollCallback);
         }
 
-        static void subscribe(EventType type, std::vector<void(const Event)>);
+
+        static void subscribe(EventType, std::function<void(const Event&)>);
+        // static void unsubscribe(EventType, unsigned int);
+        static void clearAllListeners();
 
 
     private:
-        static std::unordered_map<EventType, std::vector<std::function<void(const Event)>>>* getEventListeners();
+        // Ritorna una reference, perché il puntatore bisogna deferenziarlo ogni volta
+        // e così non è mai nullptr.
+        static std::unordered_map<EventType, std::vector<std::function<void(const Event&)>>>& getEventListeners() {
+            static std::unordered_map<EventType, std::vector<std::function<void(const Event&)>>> mappa;
+            return mappa;
+        };
 
-        void static dispatch(Event ev);
+        void static dispatch(Event&);
 
         // Capture Functions
         void static mouseButtonCallback(GLFWwindow*, int, int, int);
