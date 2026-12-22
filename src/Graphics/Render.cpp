@@ -149,7 +149,7 @@ void Render::drawText(const std::string &text, double x, double y, double scale,
   font_.draw(text, x, y, scale);
 }
 
-void Render::drawInpdrawInputBoxutBox(const std::string &label, const std::string &text,
+void Render::drawInputBox(const std::string &label, const std::string &text,
                           double x, double y, double w, double h,
                           bool focused) const {
 
