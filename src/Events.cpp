@@ -25,7 +25,7 @@ void EventManager::dispatch(Event &ev) {
     return;
 }
 
-void EventManager::mouseButtonCallback(GLFWwindow*, int button, int action, int mods) {
+void EventManager::mouseButtonCallback(GLFWwindow*, int button, int action, int /*mods*/) {
     Event ev{};
     ev.mouseButton = { button };
 
