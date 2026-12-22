@@ -14,8 +14,8 @@ add_executable(gradient_descent
     src/main.cpp
     src/OpenGl/Render.cpp
     src/OpenGl/TextRender.cpp
+    src/OpenGl/Events.cpp
     src/Application.cpp
-    src/Events.cpp
     src/Menu.cpp
 )
 
