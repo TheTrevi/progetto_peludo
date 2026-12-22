@@ -12,8 +12,11 @@ find_package(glfw3 3.3 CONFIG REQUIRED)
 
 add_executable(gradient_descent
     src/main.cpp
-    src/Graphics/Render.cpp
-    src/Graphics/TextRender.cpp
+    src/OpenGl/Render.cpp
+    src/OpenGl/TextRender.cpp
+    src/Application.cpp
+    src/Events.cpp
+    src/Menu.cpp
 )
 
 target_include_directories(gradient_descent PRIVATE

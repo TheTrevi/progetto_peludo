@@ -54,4 +54,4 @@ private:
     int sidebarWidth_;
 };
 
-#endif // GRAPHICS_RENDER_H
+#endif
