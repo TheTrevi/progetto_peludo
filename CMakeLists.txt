@@ -16,7 +16,9 @@ add_executable(gradient_descent
     src/OpenGl/TextRender.cpp
     src/OpenGl/Events.cpp
     src/Application.cpp
-    src/Menu.cpp
+    src/UIElements/Menu.cpp
+    src/UIElements/Button.cpp
+    src/UIElements/InputBox.cpp
 )
 
 target_include_directories(gradient_descent PRIVATE

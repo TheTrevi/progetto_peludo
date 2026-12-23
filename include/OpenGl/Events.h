@@ -51,7 +51,7 @@ class EventManager {
         }
 
 
-        static void subscribe(EventType, std::function<void(const Event&)>);
+        static void subscribe(EventType, std::function<bool(const Event&)>);
         // static void unsubscribe(EventType, unsigned int);
         static void clearAllListeners();
 
@@ -59,8 +59,8 @@ class EventManager {
     private:
         // Ritorna una reference, perché il puntatore bisogna deferenziarlo ogni volta
         // e così non è mai nullptr.
-        static std::unordered_map<EventType, std::vector<std::function<void(const Event&)>>>& getEventListeners() {
-            static std::unordered_map<EventType, std::vector<std::function<void(const Event&)>>> mappa;
+        static std::unordered_map<EventType, std::vector<std::function<bool(const Event&)>>>& getEventListeners() {
+            static std::unordered_map<EventType, std::vector<std::function<bool(const Event&)>>> mappa;
             return mappa;
         };
 

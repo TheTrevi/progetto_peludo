@@ -2,9 +2,8 @@
 
 #include <GL/gl.h>
 #include <GLFW/glfw3.h>
+#include <cmath>
 
-const double boxPaddingX = 6.0;
-const double boxTextScale = 2.0;
 
 Render::Render(int sidebarWidth) : sidebarWidth_(sidebarWidth > 0 ? sidebarWidth : defaultSidebarWidth) {}
 
@@ -66,7 +65,6 @@ void Render::setRegionOrtho(int framebufferX, int framebufferY, int framebufferW
     // Delimita il rettangolo di disegno
     glViewport(framebufferX, framebufferY, framebufferWidth, framebufferHeight);
 
-    // Coordinate 2D logiche con origine (0, 0) in alto a sinistra
     const double left = 0.0;
     const double right = static_cast<double>(logicalWidth);
     const double bottom = static_cast<double>(logicalHeight);
@@ -78,132 +76,73 @@ void Render::setRegionOrtho(int framebufferX, int framebufferY, int framebufferW
     glLoadIdentity();
     glOrtho(left, right, bottom, top, nearPlane, farPlane);
 
-    // Ripristina una matrice MODELVIEW pulita per le chiamate di disegno successive
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
 }
 
-void Render::beginSidebar(int &width, int &height) const {
-  width = 0;
-  height = 0;
-  if (!window_) {
-    return;
-  }
-
-  int winW = 0, winH = 0, fbW = 0, fbH = 0;
-
-  glfwGetWindowSize(window_, &winW, &winH);
-  glfwGetFramebufferSize(window_, &fbW, &fbH);
-
-  const double scaleX = static_cast<double>(fbW) / winW;
-  const int sidebarPx = std::min(fbW, static_cast<int>(sidebarWidth_ * scaleX + 0.5));
-
-  width = sidebarWidth_;
-  height = winH;
-  setRegionOrtho(0, 0, sidebarPx, fbH, width, height);
-
-  // Sfondo barra laterale sinistra
-  glColor3f(0.95f, 0.95f, 0.95f);
-  glRectd(0.0, 0.0, width, height);
-
-  // Linea verticale di separazione dal contenuto
-  glColor3f(0.80f, 0.80f, 0.80f);
-  glLineWidth(5.0f);
-  glBegin(GL_LINES);
-  glVertex2d(width, 0.0);
-  glVertex2d(width, height);
-  glEnd();
+void Render::drawRect(double x, double y, double w, double h, const Color& color) const {
+    glColor4f(color.r, color.g, color.b, color.a);
+    glRectd(x, y, x + w, y + h);
 }
 
-void Render::beginContent(int &width, int &height) const {
-  width = 0;
-  height = 0;
-  if (!window_) {
-    return;
-  }
-
-  int winW = 0, winH = 0, fbW = 0, fbH = 0;
-  glfwGetWindowSize(window_, &winW, &winH);
-  glfwGetFramebufferSize(window_, &fbW, &fbH);
-
-  const double scaleX = static_cast<double>(fbW) / winW;
-  const int sidebarPx =
-      std::min(fbW, static_cast<int>(sidebarWidth_ * scaleX + 0.5));
-  const int contentPx = fbW - sidebarPx;
-
-  width = winW - sidebarWidth_;
-  height = winH;
-  if (width <= 0 || contentPx <= 0) {
-    return;
-  }
-
-  setRegionOrtho(sidebarPx, 0, contentPx, fbH, width, height);
-
-  glColor3f(1.0f, 1.0f, 1.0f);
-  glRectd(0.0, 0.0, width, height);
+void Render::drawRectOutline(double x, double y, double w, double h, const Color& color, float lineWidth) const {
+    glColor4f(color.r, color.g, color.b, color.a);
+    glLineWidth(lineWidth);
+    glBegin(GL_LINE_LOOP);
+    glVertex2d(x, y);
+    glVertex2d(x + w, y);
+    glVertex2d(x + w, y + h);
+    glVertex2d(x, y + h);
+    glEnd();
+    glLineWidth(1.0f);
 }
 
-void Render::drawText(const std::string &text, double x, double y, double scale,
-                      float r, float g, float b) const {
-  glColor3f(r, g, b);
-  font_.draw(text, x, y, scale);
+void Render::drawLine(double x1, double y1, double x2, double y2, const Color& color, float lineWidth) const {
+    glColor4f(color.r, color.g, color.b, color.a);
+    glLineWidth(lineWidth);
+    glBegin(GL_LINES);
+    glVertex2d(x1, y1);
+    glVertex2d(x2, y2);
+    glEnd();
+    glLineWidth(1.0f);
 }
 
-void Render::drawInputBox(const std::string &label, const std::string &text,
-                          double x, double y, double w, double h,
-                          bool focused) const {
+void Render::drawCircle(double cx, double cy, double radius, const Color& color, int segments) const {
+    if (radius <= 0.0 || segments < 3) {
+        return;
+    }
 
-  const double textH = font_.measureHeight(boxTextScale);
+    glColor4f(color.r, color.g, color.b, color.a);
+    glBegin(GL_TRIANGLE_FAN);
+    glVertex2d(cx, cy);
+    for (int i = 0; i <= segments; ++i) {
+        const double angle = 2 * 3.14159f * i / segments;
+        glVertex2d(cx + std::cos(angle) * radius, cy + std::sin(angle) * radius);
+    }
+    glEnd();
+}
 
-  // Etichetta sopra la casella
-  if (!label.empty()) {
-    const float paddingBottom = 4.0f;
-    drawText(label, x, y - textH - paddingBottom, boxTextScale, 0.30f, 0.30f,
-             0.35f);
-  }
+void Render::drawCircleOutline(double cx, double cy, double radius,const Color& color, float lineWidth, int segments) const {
+    if (radius <= 0.0 || segments < 3) {
+        return;
+    }
 
-  // Sfondo casella
-  glColor3f(1.0f, 1.0f, 1.0f);
-  glRectd(x, y, x + w, y + h);
+    glColor4f(color.r, color.g, color.b, color.a);
+    glLineWidth(lineWidth);
+    glBegin(GL_LINE_LOOP);
+    for (int i = 0; i < segments; ++i) {
+        const double angle = 2 * 3.14159f  * i / segments;
+        glVertex2d(cx + std::cos(angle) * radius, cy + std::sin(angle) * radius);
+    }
+    glEnd();
+    glLineWidth(1.0f);
+}
 
-  // Bordo (blu se selezionata)
-  if (focused) {
-    glColor3f(0.15f, 0.40f, 0.85f);
-  } else {
-    glColor3f(0.75f, 0.75f, 0.78f);
-  }
+void Render::drawText(const std::string& text, double x, double y, const Color& color, double scale) const {
+    glColor4f(color.r, color.g, color.b, color.a);
+    font_.draw(text, x, y, scale);
+}
 
-  glLineWidth(focused ? 2.0f : 1.0f);
-  glBegin(GL_LINE_LOOP);
-  glVertex2d(x, y);
-  glVertex2d(x + w, y);
-  glVertex2d(x + w, y + h);
-  glVertex2d(x, y + h);
-  glEnd();
-  glLineWidth(1.0f);
-
-  // Taglio del testo se eccede la larghezza della casella
-  const double maxLenght =
-      (TextRender::glyphWidth + TextRender::glyphSpacing) * boxTextScale;
-
-  const float cursorWidth = 2.0f;
-  const double usableWidth = w - cursorWidth * boxPaddingX;
-
-  size_t maxChars = 0;
-  if (usableWidth > 0.0) {
-    maxChars = static_cast<size_t>(usableWidth / maxLenght);
-  }
-
-  std::string shown = text;
-  if (focused)
-    shown += "_";
-
-  if (maxChars == 0) {
-    shown.clear();
-  } else if (shown.size() > maxChars) {
-    shown = shown.substr(shown.size() - maxChars);
-  }
-
-  const double textY = y + (h - textH) * 0.5;
-  drawText(shown, x + boxPaddingX, textY, boxTextScale, 0.10f, 0.10f, 0.10f);
+double Render::measureTextHeight(double scale) const {
+    return font_.measureHeight(scale);
 }

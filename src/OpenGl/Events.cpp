@@ -1,9 +1,10 @@
 #include <GLFW/glfw3.h>
+#include "OpenGl/Events.h"
 #include <functional>
-#include "Events.h"
 
 
-void EventManager::subscribe(EventType type, std::function<void(const Event&)> callback) {
+
+void EventManager::subscribe(EventType type, std::function<bool(const Event&)> callback) {
     getEventListeners()[type].push_back(callback);
 }
 
@@ -19,7 +20,7 @@ void EventManager::dispatch(Event &ev) {
 
     if (iter == listeners.end()) return;
     for (auto func : iter->second) {
-        func(ev);
+        if (func(ev)) break;
     }
 
     return;

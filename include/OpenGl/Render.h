@@ -1,10 +1,19 @@
 #ifndef GRAPHICS_RENDER_H
 #define GRAPHICS_RENDER_H
 
+#include "OpenGl/TextRender.h"
 #include <string>
-#include "TextRender.h"
 
 struct GLFWwindow;
+
+struct Color {
+    float r = 0.0f;
+    float g = 0.0f;
+    float b = 0.0f;
+    float a = 1.0f;
+
+    Color(float r, float g, float b, float a) : r(r), g(g), b(b), a(a) {}
+};
 
 class Render {
 public:
@@ -17,7 +26,7 @@ public:
     Render(const Render&) = delete;
     Render& operator=(const Render&) = delete;
 
-    // 1. Gestione finestra
+    // Gestione finestra
     bool openWindow(int width, int height, const char* title);
     void closeWindow();
     bool shouldClose() const;
@@ -28,26 +37,24 @@ public:
 
     GLFWwindow* windowHandle() const { return window_; }
 
-    // 2. Divisione layout: sidebar a sinistra e contenuto a destra
-    void beginSidebar(int& width, int& height) const;
-    void beginContent(int& width, int& height) const;
     int sidebarWidth() const { return sidebarWidth_; }
 
+    void drawRect(double x, double y, double w, double h, const Color& color) const;
+    void drawRectOutline(double x, double y, double w, double h, const Color& color, float lineWidth = 1.0f) const;
+    void drawLine(double x1, double y1, double x2, double y2, const Color& color, float lineWidth = 1.0f) const;
+
+    void drawCircle(double cx, double cy, double radius, const Color& color, int segments = 32) const;
+    void drawCircleOutline(double cx, double cy, double radius, const Color& color, float lineWidth = 1.0f, int segments = 32) const;
+
+
+
     // 3. Disegno testo
-    void drawText(const std::string& text,
-                  double x, double y,
-                  double scale = 2.0,
-                  float r = 0.1f, float g = 0.1f, float b = 0.1f) const;
+    void drawText(const std::string& text, double x, double y, const Color& color, double scale = 2.0) const;
+    double measureTextHeight(double scale = 2.0) const;
 
-    // 4. Disegno input box
-    void drawInputBox(const std::string& label,
-                      const std::string& text,
-                      double x, double y,
-                      double w, double h,
-                      bool focused = false) const;
 
-private:
     void setRegionOrtho(int pxX, int pxY, int pxW, int pxH, int logicalW, int logicalH) const;
+private:
 
     GLFWwindow* window_ = nullptr;
     TextRender font_;

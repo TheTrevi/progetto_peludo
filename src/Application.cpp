@@ -1,6 +1,4 @@
 #include "Application.h"
-
-#include "Events.h"
 #include <GLFW/glfw3.h>
 #include <iostream>
 
@@ -14,6 +12,7 @@ bool Application::init() {
     }
 
     EventManager::attach(render_.windowHandle());
+    menu_ = Menu();
     setupEvents();
     return true;
 }
@@ -26,11 +25,7 @@ void Application::run() {
     while (!render_.shouldClose()) {
         render_.beginFrame();
 
-        int sidebarW, sidebarH;
-        render_.beginSidebar(sidebarW, sidebarH);
-
-        int contentW, contentH;
-        render_.beginContent(contentW, contentH);
+        menu_.drawSidebar(render_);
 
         render_.endFrame();
     }
