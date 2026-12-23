@@ -146,3 +146,7 @@ void Render::drawText(const std::string& text, double x, double y, const Color& 
 double Render::measureTextHeight(double scale) const {
     return font_.measureHeight(scale);
 }
+
+double Render::getTime() const {
+    return glfwGetTime();
+}

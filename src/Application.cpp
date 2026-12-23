@@ -18,7 +18,7 @@ bool Application::init() {
 }
 
 void Application::setupEvents() {
-    return;
+    menu_.bindEvents();
 }
 
 void Application::run() {

@@ -26,7 +26,7 @@ struct Event {
         struct { double x, y; }                  vec2;
         struct { int key; }                     key;
         struct { unsigned int codepoint; }      charInput;
-        struct { int button; }                  mouseButton;
+        struct { int button; double x,y;}                  mouseButton;
     };
 };
 

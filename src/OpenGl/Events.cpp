@@ -26,9 +26,12 @@ void EventManager::dispatch(Event &ev) {
     return;
 }
 
-void EventManager::mouseButtonCallback(GLFWwindow*, int button, int action, int /*mods*/) {
+void EventManager::mouseButtonCallback(GLFWwindow* window, int button, int action, int /*mods*/) {
     Event ev{};
-    ev.mouseButton = { button };
+
+    double xpos = 0, ypos = 0;
+    glfwGetCursorPos(window, &xpos, &ypos);
+    ev.mouseButton = { button, xpos, ypos };
 
     if (action == GLFW_PRESS) {
         ev.type = EventType::MousePressed;

@@ -51,8 +51,12 @@ void InputBox::draw(Render &render) const {
     }
 
     std::string shown = text;
-    if (focused)
-      shown += "|";
+    if (focused){
+        const bool showCursor = (static_cast<int>(render.getTime() * 2) % 2) == 0;
+            if (showCursor) {
+                shown += "|";
+            }
+    }
 
     if (maxChars == 0) {
       shown.clear();

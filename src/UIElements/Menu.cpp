@@ -1,4 +1,5 @@
 #include <GLFW/glfw3.h>
+#include <iostream>
 #include "UIElements/Menu.h"
 #include "OpenGl/Render.h"
 
@@ -81,8 +82,8 @@ bool Menu::onMousePressed(const Event& e) {
         return false;
     }
 
-    const double mx = e.vec2.x;
-    const double my = e.vec2.y;
+    const double mx = e.mouseButton.x;
+    const double my = e.mouseButton.y;
 
     // Click Fuori da sidebar, quindi si fa niente ma focus va via.
     if (mx > sidebarWidth_) {

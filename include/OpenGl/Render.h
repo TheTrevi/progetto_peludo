@@ -46,7 +46,7 @@ public:
     void drawCircle(double cx, double cy, double radius, const Color& color, int segments = 32) const;
     void drawCircleOutline(double cx, double cy, double radius, const Color& color, float lineWidth = 1.0f, int segments = 32) const;
 
-
+    double getTime() const;
 
     // 3. Disegno testo
     void drawText(const std::string& text, double x, double y, const Color& color, double scale = 2.0) const;
