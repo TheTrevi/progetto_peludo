@@ -12,10 +12,11 @@ find_package(glfw3 3.3 CONFIG REQUIRED)
 
 add_executable(gradient_descent
     src/main.cpp
+    src/Application.cpp
     src/OpenGl/Render.cpp
     src/OpenGl/TextRender.cpp
     src/OpenGl/Events.cpp
-    src/Application.cpp
+    src/OpenGl/OrbitCamera.cpp
     src/UIElements/Menu.cpp
     src/UIElements/Button.cpp
     src/UIElements/InputBox.cpp

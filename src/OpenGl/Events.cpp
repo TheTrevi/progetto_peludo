@@ -100,6 +100,7 @@ void EventManager::cursorPosCallback(GLFWwindow*, double xpos, double ypos){
     ev.vec2 = { xpos, ypos };
     dispatch(ev);
 };
+
 void EventManager::cursorScrollCallback(GLFWwindow*, double xoffset, double yoffset){
     Event ev{};
     ev.type = EventType::MouseScroll;
