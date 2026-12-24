@@ -1,8 +1,8 @@
-#include "Application.h"
+#include "app/Application.h"
 
 int main() {
-    Application app(1000, 650, "Gradient Descent");
-    if (!app.init()) {
+    Application app{};
+    if (!app.init(1000, 650, "Gradient Descent")) {
         return 1;
     }
     app.run();

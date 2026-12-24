@@ -1,5 +1,5 @@
-#ifndef GRAPHICS_TEXT_RENDER_H
-#define GRAPHICS_TEXT_RENDER_H
+#ifndef TEXT_RENDER_H
+#define TEXT_RENDER_H
 
 #include <string>
 

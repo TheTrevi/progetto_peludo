@@ -1,6 +1,6 @@
-#include "../includes/Function.h"
-#include "../includes/Vec2.h"
-#include "../extern/include/exprtk.hpp"
+#include "graph/Function.h"
+#include "math/Vec2.h"
+#include "exprtk.hpp"
 #include <stdexcept>
 
 struct Function::Impl { //Implementazione per exprtk

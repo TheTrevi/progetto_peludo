@@ -39,8 +39,6 @@ public:
     Vec2& operator*=(double scalar);
     Vec2& operator/=(double scalar);
 
-    // XOutput
-    friend std::ostream& operator<<(std::ostream& os, const Vec2& v);
 };
 
 std::ostream& operator<<(std::ostream& os, const Vec2& v);

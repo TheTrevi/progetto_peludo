@@ -12,16 +12,19 @@ find_package(glfw3 3.3 CONFIG REQUIRED)
 
 add_executable(gradient_descent
     src/main.cpp
-    src/Application.cpp
-    src/Vec2.cpp
-    src/Vec3.cpp
-    src/OpenGl/Render.cpp
-    src/OpenGl/TextRender.cpp
-    src/OpenGl/Events.cpp
-    src/OpenGl/OrbitCamera.cpp
-    src/UIElements/Menu.cpp
-    src/UIElements/Button.cpp
-    src/UIElements/InputBox.cpp
+    src/app/Application.cpp
+    src/graph/Function.cpp
+    src/math/Vec2.cpp
+    src/math/Vec3.cpp
+    src/render/Render2D.cpp
+    src/render/Render3D.cpp
+    src/render/TextRender.cpp
+    src/render/OrbitCamera.cpp
+    src/system/Window.cpp
+    src/system/Events.cpp
+    src/ui/Sidebar.cpp
+    src/ui/Button.cpp
+    src/ui/InputBox.cpp
 )
 
 target_include_directories(gradient_descent PRIVATE
