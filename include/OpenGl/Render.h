@@ -5,6 +5,8 @@
 #include <string>
 
 struct GLFWwindow;
+class Vec2;
+class Vec3;
 
 struct Color {
     float r = 0.0f;
@@ -39,21 +41,22 @@ public:
 
     int sidebarWidth() const { return sidebarWidth_; }
 
-    void drawRect(double x, double y, double w, double h, const Color& color) const;
-    void drawRectOutline(double x, double y, double w, double h, const Color& color, float lineWidth = 1.0f) const;
-    void drawLine(double x1, double y1, double x2, double y2, const Color& color, float lineWidth = 1.0f) const;
+    void drawRect(Vec2 start, double w, double h, const Color& color) const;
+    void drawRectOutline(Vec2 start, double w, double h, const Color& color, float lineWidth = 1.0f) const;
+    void drawLine(Vec2 start, Vec2 end, const Color& color, float lineWidth = 1.0f) const;
 
-    void drawCircle(double cx, double cy, double radius, const Color& color, int segments = 32) const;
-    void drawCircleOutline(double cx, double cy, double radius, const Color& color, float lineWidth = 1.0f, int segments = 32) const;
+    void drawCircle(Vec2 start, double radius, const Color& color, int segments = 32) const;
+    void drawCircleOutline(Vec2 start, double radius, const Color& color, float lineWidth = 1.0f, int segments = 32) const;
 
     double getTime() const;
 
     // 3. Disegno testo
-    void drawText(const std::string& text, double x, double y, const Color& color, double scale = 2.0) const;
+    void drawText(const std::string& text, Vec2 start, const Color& color, double scale = 2.0) const;
     double measureTextHeight(double scale = 2.0) const;
 
 
-    void setRegionOrtho(int pxX, int pxY, int pxW, int pxH, int logicalW, int logicalH) const;
+    void setRegionOrtho(int framebufferX, int framebufferY, int framebufferWidth, int framebufferHeight, int logicalWidth, int logicalHeight) const;
+
 private:
 
     GLFWwindow* window_ = nullptr;

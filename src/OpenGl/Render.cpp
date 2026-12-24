@@ -1,4 +1,5 @@
 #include "OpenGl/Render.h"
+#include "Vec2.h"
 
 #include <GL/gl.h>
 #include <GLFW/glfw3.h>
@@ -80,49 +81,49 @@ void Render::setRegionOrtho(int framebufferX, int framebufferY, int framebufferW
     glLoadIdentity();
 }
 
-void Render::drawRect(double x, double y, double w, double h, const Color& color) const {
+void Render::drawRect(Vec2 start, double w, double h, const Color& color) const {
     glColor4f(color.r, color.g, color.b, color.a);
-    glRectd(x, y, x + w, y + h);
+    glRectd(start.x, start.y, start.x + w, start.y + h);
 }
 
-void Render::drawRectOutline(double x, double y, double w, double h, const Color& color, float lineWidth) const {
+void Render::drawRectOutline(Vec2 start, double w, double h, const Color& color, float lineWidth) const {
     glColor4f(color.r, color.g, color.b, color.a);
     glLineWidth(lineWidth);
     glBegin(GL_LINE_LOOP);
-    glVertex2d(x, y);
-    glVertex2d(x + w, y);
-    glVertex2d(x + w, y + h);
-    glVertex2d(x, y + h);
+    glVertex2d(start.x, start.y);
+    glVertex2d(start.x + w, start.y);
+    glVertex2d(start.x + w, start.y + h);
+    glVertex2d(start.x, start.y + h);
     glEnd();
     glLineWidth(1.0f);
 }
 
-void Render::drawLine(double x1, double y1, double x2, double y2, const Color& color, float lineWidth) const {
+void Render::drawLine(Vec2 start, Vec2 end, const Color& color, float lineWidth) const {
     glColor4f(color.r, color.g, color.b, color.a);
     glLineWidth(lineWidth);
     glBegin(GL_LINES);
-    glVertex2d(x1, y1);
-    glVertex2d(x2, y2);
+    glVertex2d(start.x, start.y);
+    glVertex2d(end.x, end.y);
     glEnd();
     glLineWidth(1.0f);
 }
 
-void Render::drawCircle(double cx, double cy, double radius, const Color& color, int segments) const {
+void Render::drawCircle(Vec2 start, double radius, const Color& color, int segments) const {
     if (radius <= 0.0 || segments < 3) {
         return;
     }
 
     glColor4f(color.r, color.g, color.b, color.a);
     glBegin(GL_TRIANGLE_FAN);
-    glVertex2d(cx, cy);
+    glVertex2d(start.x, start.y);
     for (int i = 0; i <= segments; ++i) {
         const double angle = 2 * 3.14159f * i / segments;
-        glVertex2d(cx + std::cos(angle) * radius, cy + std::sin(angle) * radius);
+        glVertex2d(start.x + std::cos(angle) * radius, start.y + std::sin(angle) * radius);
     }
     glEnd();
 }
 
-void Render::drawCircleOutline(double cx, double cy, double radius,const Color& color, float lineWidth, int segments) const {
+void Render::drawCircleOutline(Vec2 start, double radius,const Color& color, float lineWidth, int segments) const {
     if (radius <= 0.0 || segments < 3) {
         return;
     }
@@ -132,15 +133,15 @@ void Render::drawCircleOutline(double cx, double cy, double radius,const Color& 
     glBegin(GL_LINE_LOOP);
     for (int i = 0; i < segments; ++i) {
         const double angle = 2 * 3.14159f  * i / segments;
-        glVertex2d(cx + std::cos(angle) * radius, cy + std::sin(angle) * radius);
+        glVertex2d(start.x + std::cos(angle) * radius, start.y + std::sin(angle) * radius);
     }
     glEnd();
     glLineWidth(1.0f);
 }
 
-void Render::drawText(const std::string& text, double x, double y, const Color& color, double scale) const {
+void Render::drawText(const std::string& text, Vec2 start, const Color& color, double scale) const {
     glColor4f(color.r, color.g, color.b, color.a);
-    font_.draw(text, x, y, scale);
+    font_.draw(text, start.x, start.y, scale);
 }
 
 double Render::measureTextHeight(double scale) const {

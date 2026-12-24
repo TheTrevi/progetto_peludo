@@ -1,6 +1,6 @@
-#include <cstddef>
 #include <string>
-#include "OpenGl/Render.h"
+
+class Render;
 
 enum class InputBoxTypes {
     String,

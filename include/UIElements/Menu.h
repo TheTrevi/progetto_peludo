@@ -1,7 +1,6 @@
 #ifndef MENU_H
 #define MENU_H
 
-#include <cstddef>
 #include <string>
 #include <vector>
 
@@ -10,6 +9,7 @@
 #include "OpenGl/Events.h"
 
 class Render;
+class OrbitCamera;
 
 class Menu {
 public:
@@ -21,6 +21,7 @@ public:
 
   void bindEvents();
   void drawSidebar(Render &render) const;
+  void drawRightScene(Render& render, const OrbitCamera &camera) const;
 
   // Accesso ai parametri
   std::string getText(Field field) const;

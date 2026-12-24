@@ -1,3 +1,8 @@
+Documentation utili:
+Coordinate system
+https://learnopengl.com/Getting-started/Coordinate-Systems
+
+
 Se qualcuno ha vuole di perdere tempo:
 
   Possibile Crash (non nel nostro caso):

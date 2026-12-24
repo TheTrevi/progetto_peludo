@@ -1,6 +1,7 @@
 #include <functional>
 #include <string>
-#include "OpenGl/Render.h"
+
+class Render;
 
 class Button {
 public:

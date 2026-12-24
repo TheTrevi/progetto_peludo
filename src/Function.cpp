@@ -1,5 +1,5 @@
 #include "../includes/Function.h"
-#include "../includes/Vector2.h"
+#include "../includes/Vec2.h"
 #include "../extern/include/exprtk.hpp"
 #include <stdexcept>
 
@@ -45,7 +45,7 @@ bool Function::newParse(const std::string& expr) {//Esegui il parser
 }
 
 
-double Function::evaluate(const Vector2& p) const {// ottieni il valore della funzione in un punto
+double Function::evaluate(const Vec2& p) const {// ottieni il valore della funzione in un punto
     if (!valid_) {
         throw std::runtime_error("Funzione non valida: " + errorMessage_);
     }
@@ -54,12 +54,12 @@ double Function::evaluate(const Vector2& p) const {// ottieni il valore della fu
     return impl_->expression.value();
 }
 
-Vector2 Function::gradient(const Vector2& p) const {//e il suo grediente
+Vec2 Function::gradient(const Vec2& p) const {//e il suo grediente
     if (!valid_) {
         throw std::runtime_error("Funzione non valida: " + errorMessage_);
     }
     const double h = 1e-5;
-    const double dfdx = (evaluate(Vector2(p.x + h, p.y)) - evaluate(Vector2(p.x - h, p.y))) / (2.0 * h);
-    const double dfdy = (evaluate(Vector2(p.x, p.y + h)) - evaluate(Vector2(p.x, p.y - h))) / (2.0 * h);
-    return Vector2(dfdx, dfdy);
+    const double dfdx = (evaluate(Vec2(p.x + h, p.y)) - evaluate(Vec2(p.x - h, p.y))) / (2.0 * h);
+    const double dfdy = (evaluate(Vec2(p.x, p.y + h)) - evaluate(Vec2(p.x, p.y - h))) / (2.0 * h);
+    return Vec2(dfdx, dfdy);
 }

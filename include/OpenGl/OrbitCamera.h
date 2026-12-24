@@ -15,6 +15,9 @@ public:
     // Calcolo della posizione
     Vec3 getPosition() const;
     Vec3 getTarget() const { return {0.0, 0.0, 0.0}; }
+    double getDistance() const {return distance;};
+    double getYaw() const {return yaw;};
+    double getPitch() const {return pitch;};
 
 private:
     double distance;

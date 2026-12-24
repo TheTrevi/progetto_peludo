@@ -1,4 +1,5 @@
 #include "UIElements/Menu.h"
+#include "OpenGl/OrbitCamera.h"
 #include "OpenGl/Render.h"
 
 class Application {
@@ -17,4 +18,5 @@ private:
 
     Render render_;
     Menu menu_;
+    OrbitCamera camera_;
 };

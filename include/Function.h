@@ -1,15 +1,15 @@
 #include <string>
 #include <memory>
 
-class Vector2;
+class Vec2;
 
 class Function {
     public:
         Function();
         ~Function();
         bool newParse(const std::string& expr);
-        Vector2 gradient(const Vector2& p) const;
-        double evaluate(const Vector2& p) const;
+        Vec2 gradient(const Vec2& p) const;
+        double evaluate(const Vec2& p) const;
 
     private:
         struct Impl;
@@ -17,4 +17,3 @@ class Function {
         bool valid_;
         std::string errorMessage_;
 };
-

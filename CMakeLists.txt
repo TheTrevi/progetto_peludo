@@ -13,6 +13,8 @@ find_package(glfw3 3.3 CONFIG REQUIRED)
 add_executable(gradient_descent
     src/main.cpp
     src/Application.cpp
+    src/Vec2.cpp
+    src/Vec3.cpp
     src/OpenGl/Render.cpp
     src/OpenGl/TextRender.cpp
     src/OpenGl/Events.cpp

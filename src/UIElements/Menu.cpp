@@ -1,7 +1,8 @@
 #include <GLFW/glfw3.h>
-#include <iostream>
 #include "UIElements/Menu.h"
 #include "OpenGl/Render.h"
+#include "OpenGl/OrbitCamera.h"
+#include "Vec2.h"
 
 Menu::Menu(int sidebarWidth)
     : sidebarWidth_(sidebarWidth > 0 ? sidebarWidth : 300) {
@@ -137,6 +138,18 @@ bool Menu::onKeyPressed(const Event& e) {
     return false;
 }
 
+std::string Menu::getText(Field field) const {
+    return inputBoxes_[static_cast<std::size_t>(field)].getText();
+}
+
+double Menu::getDouble(Field field) const {
+    return std::stod(getText(field));
+}
+
+int Menu::getInt(Field field) const {
+    return std::stoi(getText(field));
+}
+
 void Menu::drawSidebar(Render& render) const {
     GLFWwindow* window = render.windowHandle();
     if (!window) {
@@ -161,8 +174,10 @@ void Menu::drawSidebar(Render& render) const {
         sidebarWidth_, windowHeight
     );
 
-    render.drawRect(0.0, 0.0, sidebarWidth_, windowHeight, {0.95f, 0.95f, 0.95f, 1.0f});
-    render.drawLine(sidebarWidth_, 0.0, sidebarWidth_, windowHeight, {0.80f, 0.80f, 0.80f, 1.0f}, 5.0f);
+
+
+    render.drawRect(Vec2{0.0f,0.0f}, sidebarWidth_, windowHeight, {0.95f, 0.95f, 0.95f, 1.0f});
+    render.drawLine(Vec2{static_cast<double>(sidebarWidth_), 0.0}, Vec2{static_cast<double>(sidebarWidth_), static_cast<double>(windowHeight)}, {0.80f, 0.80f, 0.80f, 1.0f}, 5.0f);
 
     // Disegna tutti i widget
     for (const auto& inputBox : inputBoxes_) {
@@ -173,14 +188,94 @@ void Menu::drawSidebar(Render& render) const {
     }
 }
 
-std::string Menu::getText(Field field) const {
-    return inputBoxes_[static_cast<std::size_t>(field)].getText();
-}
+void Menu::drawRightScene(Render& render, const OrbitCamera& camera) const {
+    GLFWwindow* window = render.windowHandle();
+    if (!window) {
+        return;
+    }
 
-double Menu::getDouble(Field field) const {
-    return std::stod(getText(field));
-}
+    int windowWidth = 0;
+    int windowHeight = 0;
+    int framebufferWidth = 0;
+    int framebufferHeight = 0;
 
-int Menu::getInt(Field field) const {
-    return std::stoi(getText(field));
+    glfwGetWindowSize(window, &windowWidth, &windowHeight);
+    glfwGetFramebufferSize(window, &framebufferWidth, &framebufferHeight);
+
+    // Rapporto pixel veri e logici
+    const double scale = static_cast<double>(framebufferWidth) / windowWidth;
+    const int sidebarWidthPx = static_cast<int>(sidebarWidth_ * scale);
+    const int totalWidthPx = framebufferWidth - sidebarWidthPx;
+    const int logicalWidth = windowWidth - sidebarWidth_;
+
+    glViewport(sidebarWidthPx, 0, totalWidthPx, framebufferHeight);
+
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+
+    const double aspect = static_cast<double>(logicalWidth) / windowHeight;
+    const double d = camera.getDistance();
+    glOrtho(-d * aspect, d * aspect, -d, d, -50.0, 50.0);
+
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+
+    glTranslated(0.0, 0.0, -d);         // allontana la scena
+    glRotated(-90.0 + camera.getPitch(), 1.0, 0.0, 0.0);
+    glRotated(camera.getYaw(), 0.0, 0.0, 1.0);
+
+    const float arrowLen = 0.25f;
+    const float arrowWidth = 0.10f;
+    const float length = 10.0f;
+
+    glLineWidth(2.0f);
+    glBegin(GL_LINES);
+    // X (Rosso)
+    glColor3f(0.90f, 0.20f, 0.20f);
+    glVertex3f(-length, 0.0f, 0.0f);
+    glVertex3f(length, 0.0f, 0.0f);
+    glVertex3f(length, 0.0f, 0.0f);
+    glVertex3f(length - arrowLen, arrowWidth, 0.0f);
+    glVertex3f(length, 0.0f, 0.0f);
+    glVertex3f(length - arrowLen, -arrowWidth, 0.0f);
+
+    // Y (Verde)
+    glColor3f(0.20f, 0.75f, 0.20f);
+    glVertex3f(0.0f, -length, 0.0f);
+    glVertex3f(0.0f, length, 0.0f);
+    glVertex3f(0.0f, length, 0.0f);
+    glVertex3f(arrowWidth, length - arrowLen, 0.0f);
+    glVertex3f(0.0f, length, 0.0f);
+    glVertex3f(-arrowWidth, length - arrowLen, 0.0f);
+
+    // Z (Blu - in alto)
+    glColor3f(0.20f, 0.45f, 0.90f);
+    glVertex3f(0.0f, 0.0f, -length);
+    glVertex3f(0.0f, 0.0f, length);
+    glVertex3f(0.0f, 0.0f, length);
+    glVertex3f(arrowWidth, 0.0f, length - arrowLen);
+    glVertex3f(0.0f, 0.0f, length);
+    glVertex3f(-arrowWidth, 0.0f, length - arrowLen);
+    glVertex3f(0.0f, 0.0f, length);
+    glVertex3f(0.0f, arrowWidth, length - arrowLen);
+    glVertex3f(0.0f, 0.0f, length);
+    glVertex3f(0.0f, -arrowWidth, length - arrowLen);
+    glEnd();
+
+    const float size = 8.0f;
+    const float step = 1.0f;
+    glLineWidth(1.0f);
+        glColor3f(0.80f, 0.80f, 0.82f);
+        glBegin(GL_LINES);
+            for (float v = -size; v <= size + 0.001f; v += step) {
+
+                // Parallele a X
+                glVertex3f(-size, v, 0.0f);
+                glVertex3f( size, v, 0.0f);
+                // Parallele a Y
+                glVertex3f(v, -size, 0.0f);
+                glVertex3f(v,  size, 0.0f);
+            }
+        glEnd();
+
 }
