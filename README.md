@@ -4,14 +4,17 @@
 ## TODO
 
 ### Grafica e Matematica
-* Aggiungere in `Render3D` una funzione per disegnare la superficie. Per disegnare da una Mesh (vedi sotto) direi di iterare a gruppi di tre gli indici all'interno di Mesh poi disegnare lgnk triangolo individualmente, e per il colore basta fare una funzione che data l'altezza ritorni il colore e lo si applica ad ogni angolo
-  * *Nota:* attualmente siamo in vista ortogonale; per passare alla prospettiva vedere `Render3D::applyCameraProj`.
+* *Nota:* attualmente siamo in vista ortogonale; per passare alla prospettiva vedere `Render3D::applyCameraProj`.
+Dobbiamo fare questa funzione perché in vista ortografica, girando attorno alla funzione dato che in realtà è la funzione che gira
+Se viene disegnato prima il davanti e poi il dietro rispetto alla telecamera, si vede il dietro e non ci piace. Mentre con 
+la prospettiva questi calcoli vengono fatti automaticamente e si vede tutto giusto senza cambiare altro
+* Modificare La funzione del colore, in questo momento fa un fià schifo
+* Bug quando una funzione è sbagliata poi la libreria la perde cose, boh poi non riconosce più x,y come variabili
 * Creare in `include/graph/` le seguenti classi:
-  * `Mesh.h` — contiene i punti/vertici da passare a `Render3D`. direi che salva due vettori uno con tutti i vertici (direi Vec3) e uno con l'ordine in cui vanno stampati per fare i triangoli, così dato che ogni vertice crea più triangoli non si ripetono cose a caso, e ovviamente i due/tre metodi utili comunque è una classe chill
-  * `SurfaceSampler.h` — calcola la mesh della funzione $f(x, y)$.
   * `GradientDescent.h` — calcola il gradient descent e genera la mesh della traiettoria.
 * Classe Log da buttare da qualche parte direi app, scriverla un po' carina e buttarla un po' in giro, sul pdf c'è scritto che gradient descend deve essere stampare uguale a come stampava al progetto intermedio
-* Scrivere un sistema di errori, lo stato della sidebar viene già stampato in basso a sinistra, sarebba da scrivere gli output del provare a fare il parse della funione, così se c'è un errore lo scrive.
+* Migliorare il sistema di errori, se l'erorre è troppo lungo deve andare a capo, magari un altro colore sarebbe carino e basta.
+* Sarebbe da generare le linee del gradiente sulla funzione così si capisce meglio.
 
 ### Extra (se qualcuno ha voglia di perdere tempo)
 
