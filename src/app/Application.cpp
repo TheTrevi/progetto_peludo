@@ -1,5 +1,7 @@
 #include "app/Application.h"
 #include "app/Layout.h"
+#include "graph/SurfaceSampler.h"
+#include "ui/Button.h"
 #include "ui/Sidebar.h"
 #include <GLFW/glfw3.h>
 #include <iostream>
@@ -19,7 +21,13 @@ bool Application::init(int width, int height, const char* title) {
     camera_ = OrbitCamera();
     sidebar_.setBounds(layout_.sidebar(width, height));
 
+    Button btn = Button("Apply Config", {70.0 , 150.0 + 5 * 55.0, 170.0, 40.0}, [this](){updateValues();});
+    sidebar_.addButton(btn);
+
+    fun_.newParse("1/x");
+
     setupEvents();
+    updateValues();
 
     return true;
 }
@@ -58,10 +66,68 @@ void Application::setupEvents() {
         return false;
     });
 
+    EventManager::subscribe(EventType::MouseScroll, [this](const Event& ev) {
+        camera_.zoom(ev.vec2.y);
+        return false;
+    });
+
+
+    EventManager::subscribe(EventType::KeyPressed, [this](const Event& ev) {
+        if (ev.key.key == GLFW_KEY_ENTER) {
+            updateValues();
+            return true;
+        }
+        return false;
+    });
+
     sidebar_.bindEvents();
 }
 
+void Application::updateValues() {
+    // Expression = 0, X0, Y0, Step, Threshold, MaxIter, XMin, XMax, YMin, YMax, Count
+    const bool ok = fun_.newParse(sidebar_.getText(Sidebar::Field::Expression));
+    if (!ok) {
+        sidebar_.setStatus(fun_.getErrorMessage());
+        return;
+    } else {
+        sidebar_.setStatus("Pronto");
+    }
+
+    double xMinDom;
+    double xMaxDom;
+    double yMinDom;
+    double yMaxDom;
+    int resolution;
+
+    sidebar_.getDouble(Sidebar::Field::XMin, xMinDom);
+    sidebar_.getDouble(Sidebar::Field::XMax, xMaxDom);
+    sidebar_.getDouble(Sidebar::Field::YMin, yMinDom);
+    sidebar_.getDouble(Sidebar::Field::YMax, yMaxDom);
+    sidebar_.getInt(Sidebar::Field::Resolution, resolution);
+
+    std::cout << "Expression: " << sidebar_.getText(Sidebar::Field::Expression) << ", " << ok << '\n'
+                  << "XMin: " << xMinDom << '\n'
+                  << "XMax: " << xMaxDom << '\n'
+                  << "YMin: " << yMinDom << '\n'
+                  << "YMax: " << yMaxDom << '\n'
+                  << "Resolution: " << resolution << std::endl;
+
+    surf_.updateValues(
+        fun_,
+        xMinDom,
+        xMaxDom,
+        yMinDom,
+        yMaxDom,
+        resolution
+    );
+    Mesh mesh = surf_.sample();
+    render3d_.setMesh(mesh);
+    return;
+}
+
 void Application::run() {
+
+
     while (!window_.shouldClose()) {
 
         int fbWidth, fbHeight;
@@ -80,6 +146,7 @@ void Application::run() {
         render2d_.setRegionOrtho(0, 0, fbWidth, fbHeight, winWidth, winHeight);
         sidebar_.draw(render2d_, glfwGetTime());
         render3d_.draw(camera_, layout_.content(winWidth, winHeight, scale));
+        render3d_.drawSurface();
 
         window_.endFrame();
     }

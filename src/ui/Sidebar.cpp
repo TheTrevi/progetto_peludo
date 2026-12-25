@@ -3,6 +3,7 @@
 #include "render/Render2D.h"
 #include "render/Color.h"
 #include "system/Events.h"
+#include "ui/Button.h"
 
 #include <GLFW/glfw3.h>
 #include <string>
@@ -21,19 +22,19 @@ void Sidebar::createInputBoxes() {
         {"passo",    "0.18",  InputBoxTypes::Double},
         {"soglia",   "0.01",  InputBoxTypes::Double},
         {"max iter", "50",    InputBoxTypes::Integer},
-        {"x min",    "-2",    InputBoxTypes::Double},
-        {"x max",    "2",     InputBoxTypes::Double},
-        {"y min",    "-2",    InputBoxTypes::Double},
-        {"y max",    "2",     InputBoxTypes::Double}
+        {"resolution", "100", InputBoxTypes::Integer},
+        {"x min",    "-5",    InputBoxTypes::Double},
+        {"x max",    "5",     InputBoxTypes::Double},
+        {"y min",    "-5",    InputBoxTypes::Double},
+        {"y max",    "5",     InputBoxTypes::Double}
     };
 
-    InputBox inp = InputBox("f(x,y)", "x^2+y^2", InputBoxTypes::String, Rect(20.0, 82.0, 260.0, 26.0));
+    InputBox inp = InputBox("f(x,y)", "sin(x+y)", InputBoxTypes::String, Rect(20.0, 82.0, 260.0, 26.0));
     inputBoxes_.push_back(inp);
 
     // griglia a 2 colonne, con "max iter" da solo sulla sua riga
-    for (int i = 0; i < 9; ++i) {
-        const int cell = i < 5 ? i : i + 1;
-        const Rect box(20.0 + (cell % 2) * 135.0, 150.0 + (cell / 2) * 55.0, 125.0, 26.0);
+    for (int i = 0; i < 10; ++i) {
+        const Rect box(20.0 + (i% 2) * 135.0, 150.0 + (i / 2) * 55.0, 125.0, 26.0);
         InputBox inp = InputBox(configs[i].label, configs[i].value, configs[i].type, box);
         inputBoxes_.push_back(inp);
     }
@@ -72,6 +73,10 @@ bool Sidebar::onMousePressed(const Event& e) {
     if (!bounds_.contains(mx, my)) {
         updateFocus(-1);
         return false;
+    }
+
+    for (Button btn: buttons_) {
+        if (btn.handleClick(mx, my)) return true;
     }
 
     int found = -1;

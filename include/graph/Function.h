@@ -11,6 +11,8 @@ class Function {
         Vec2 gradient(const Vec2& p) const;
         double evaluate(const Vec2& p) const;
 
+        std::string getErrorMessage() {return errorMessage_;}
+
     private:
         struct Impl;
         std::unique_ptr<Impl> impl_;

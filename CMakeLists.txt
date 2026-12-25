@@ -14,6 +14,7 @@ add_executable(gradient_descent
     src/main.cpp
     src/app/Application.cpp
     src/graph/Function.cpp
+    src/graph/SurfaceSampler.cpp
     src/math/Vec2.cpp
     src/math/Vec3.cpp
     src/render/Render2D.cpp

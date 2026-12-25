@@ -1,4 +1,5 @@
 #include "render/Render3D.h"
+#include "render/Color.h"
 #include "render/OrbitCamera.h"
 
 #include <GLFW/glfw3.h>
@@ -37,7 +38,7 @@ void Render3D::applyCameraOrtho(const OrbitCamera& camera, const Rect& viewport)
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
     glTranslated(0.0, 0.0, -d);
-    glRotated(-90.0 + camera.getPitch(), 1.0, 0.0, 0.0);
+    glRotated(-90 + camera.getPitch(), 1.0, 0.0, 0.0);
     glRotated(camera.getYaw(), 0.0, 0.0, 1.0);
 }
 
@@ -62,4 +63,30 @@ void Render3D::drawAxes(int len) const {
     glColor3f(0.2f, 0.3f, 0.9f); glVertex3i(0, 0, -len); glVertex3i(0, 0, len);   // z
     glEnd();
     glLineWidth(1.0f);
+}
+
+Color getColorFromHeight(double z) {
+    double t = (z + 1.0) * 0.2;
+    if (t < 0.0) t = 0.0;
+    if (t > 1.0) t = 1.0;
+
+    return Color(t, 0.0, 1.0 - t);
+}
+
+void Render3D::drawSurface() const {
+    glBegin(GL_TRIANGLES);
+    for (std::size_t i = 0; i + 2 < mesh_.indices.size(); i += 3) {
+        const Vertex* tri[3] = {
+            &mesh_.vertices[mesh_.indices[i]],
+            &mesh_.vertices[mesh_.indices[i + 1]],
+            &mesh_.vertices[mesh_.indices[i + 2]]
+        };
+
+        for (const Vertex* v : tri) {
+            Color c = getColorFromHeight(v->position.z);
+            glColor3d(c.r,c.g,c.b);
+            glVertex3d(v->position.x, v->position.y, v->position.z);
+        }
+    }
+    glEnd();
 }

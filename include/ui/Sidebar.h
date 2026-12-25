@@ -16,7 +16,7 @@ class Render2D;
 class Sidebar {
 public:
     enum class Field : std::size_t {
-        Expression = 0, X0, Y0, Step, Threshold, MaxIter, XMin, XMax, YMin, YMax, Count
+        Expression = 0, X0, Y0, Step, Threshold, MaxIter, Resolution, XMin, XMax, YMin, YMax, Count
     };
 
     Sidebar(Rect bounds): bounds_(bounds) {
