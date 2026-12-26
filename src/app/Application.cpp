@@ -124,6 +124,7 @@ void Application::updateValues() {
     );
     Mesh mesh = surf_.sample();
     render3d_.setMesh(mesh);
+    prog_ = 0;
     return;
 }
 
@@ -141,13 +142,15 @@ void Application::run() {
         double scale = static_cast<double>(fbWidth) / winWidth;
 
         sidebar_.setBounds(layout_.sidebar(winWidth, winHeight, scale));
+        if (prog_ < 1.0) prog_ += 0.01;
+        if (prog_ > 1.0) prog_ = 1.0;
 
         // DRAW CICLE
         window_.beginFrame();
 
         render2d_.setRegionOrtho(0, 0, fbWidth, fbHeight, winWidth, winHeight);
         sidebar_.draw(render2d_, glfwGetTime());
-        render3d_.draw(camera_, layout_.content(winWidth, winHeight, scale));
+        render3d_.draw(camera_, layout_.content(winWidth, winHeight, scale), prog_);
 
         window_.endFrame();
     }

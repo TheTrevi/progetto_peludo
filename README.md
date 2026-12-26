@@ -12,7 +12,8 @@
 * Migliorare il sistema di errori, se l'erorre è troppo lungo deve andare a capo, magari un altro colore sarebbe carino e basta.
 * Sarebbe da generare le linee del gradiente sulla funzione così si capisce meglio.
 * Problema quando i punti della funzione sono tanto grandi / vanno verso infinito, perché è massa brutta il disegno vedi "1/(x+y)"
-
+* Passare in qualche modo i valori del dominio alla grid 
+* Disegnare le frecce invece che le linee per gli assi
 
 ## Migliorie
 * Invece di passare i vertici dei triangoli uno ad uno ogni ciclo di disegno, si può creare un vertexBuffer e un IndexBuffer dentro la CPU e passarli

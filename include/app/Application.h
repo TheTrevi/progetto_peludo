@@ -20,6 +20,7 @@ private:
     bool mousePressed = false;
     double lastMouseX = 0;
     double lastMouseY = 0;
+    float prog_ = 0;
 
     Function fun_;
     SurfaceSampler surf_;

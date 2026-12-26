@@ -2,11 +2,12 @@
 #include "render/Color.h"
 #include "render/OrbitCamera.h"
 
+#include <GL/gl.h>
 #include <GLFW/glfw3.h>
 
 
 // Convenzione: z è l'asse verticale.
-void Render3D::draw(const OrbitCamera& camera, const Rect& viewport) const {
+void Render3D::draw(const OrbitCamera& camera, const Rect& viewport, float prog=1.0f) const {
     if (viewport.w <= 0 || viewport.h <= 0) {
         return;
     }
@@ -18,7 +19,7 @@ void Render3D::draw(const OrbitCamera& camera, const Rect& viewport) const {
     applyCameraOrtho(camera, viewport);
     drawGrid(6);
     drawAxes(7);
-    drawSurface();
+    drawSurfaceWire(prog);
     // per il 2D serve quello di Ortho senno fa BOOM e no good
     glDisable(GL_DEPTH_TEST);
 }
@@ -72,6 +73,42 @@ Color getColorFromHeight(double z) {
 
     return Color(t, 0.0, 1.0 - t);
 }
+
+void Render3D::drawSurfaceWire(float progress) const { // progress in [0.0f, 1.0f]
+    std::size_t totalTriangles = mesh_.indices.size() / 3;
+    std::size_t trianglesToDraw = totalTriangles * progress;
+    std::size_t maxIndex = trianglesToDraw * 3;
+
+    glBegin(GL_LINES);
+    for (std::size_t i = 0; i + 2 < maxIndex; i += 3) {
+        const Vertex* tri[3] = {
+            &mesh_.vertices[mesh_.indices[i]],
+            &mesh_.vertices[mesh_.indices[i + 1]],
+            &mesh_.vertices[mesh_.indices[i + 2]]
+        };
+
+        Color c = getColorFromHeight(tri[0]->position.z);
+        glColor3d(c.r, c.g, c.b);
+        glVertex3d(tri[0]->position.x, tri[0]->position.y, tri[0]->position.z);
+
+
+        c = getColorFromHeight(tri[1]->position.z);
+        glColor3d(c.r, c.g, c.b);
+        glVertex3d(tri[1]->position.x, tri[1]->position.y, tri[1]->position.z);
+        glVertex3d(tri[1]->position.x, tri[1]->position.y, tri[1]->position.z);
+
+        c = getColorFromHeight(tri[2]->position.z);
+        glColor3d(c.r, c.g, c.b);
+        glVertex3d(tri[2]->position.x, tri[2]->position.y, tri[2]->position.z);
+        glVertex3d(tri[2]->position.x, tri[2]->position.y, tri[2]->position.z);
+
+        c = getColorFromHeight(tri[0]->position.z);
+        glColor3d(c.r, c.g, c.b);
+        glVertex3d(tri[0]->position.x, tri[0]->position.y, tri[0]->position.z);
+    }
+    glEnd();
+}
+
 
 void Render3D::drawSurface() const {
     glBegin(GL_TRIANGLES);
