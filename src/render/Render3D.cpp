@@ -23,7 +23,7 @@ void Render3D::draw(const OrbitCamera& camera, const Rect& viewport) const {
     glDisable(GL_DEPTH_TEST);
 }
 
-void Render3D::applyCameraProj(const OrbitCamera& camera, const Rect& viewport) const {
+void Render3D::applyCameraProj(const OrbitCamera& /*camera*/, const Rect& /*viewport*/) const {
     return;
 }
 
