@@ -18,7 +18,7 @@ void Render3D::draw(const OrbitCamera& camera, const Rect& viewport) const {
     applyCameraOrtho(camera, viewport);
     drawGrid(6);
     drawAxes(7);
-
+    drawSurface();
     // per il 2D serve quello di Ortho senno fa BOOM e no good
     glDisable(GL_DEPTH_TEST);
 }

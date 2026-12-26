@@ -85,11 +85,13 @@ void Application::setupEvents() {
 
 void Application::updateValues() {
     // Expression = 0, X0, Y0, Step, Threshold, MaxIter, XMin, XMax, YMin, YMax, Count
-    const bool ok = fun_.newParse(sidebar_.getText(Sidebar::Field::Expression));
+    Function temp;
+    const bool ok = temp.newParse(sidebar_.getText(Sidebar::Field::Expression));
     if (!ok) {
-        sidebar_.setStatus(fun_.getErrorMessage());
+        sidebar_.setStatus(temp.getErrorMessage());
         return;
     } else {
+        fun_.newParse(sidebar_.getText(Sidebar::Field::Expression));
         sidebar_.setStatus("Pronto");
     }
 
@@ -146,7 +148,6 @@ void Application::run() {
         render2d_.setRegionOrtho(0, 0, fbWidth, fbHeight, winWidth, winHeight);
         sidebar_.draw(render2d_, glfwGetTime());
         render3d_.draw(camera_, layout_.content(winWidth, winHeight, scale));
-        render3d_.drawSurface();
 
         window_.endFrame();
     }
